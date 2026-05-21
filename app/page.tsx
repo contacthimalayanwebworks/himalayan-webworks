@@ -40,6 +40,7 @@ export default function Home() {
     setIsSubmitting(true)
 
     try {
+      if (!supabase) throw new Error('Service unavailable')
       const { error } = await supabase.from('leads').insert([{
         name: formData.name,
         email: formData.email,

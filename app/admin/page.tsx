@@ -36,6 +36,7 @@ export default function AdminDashboard() {
   const fetchLeads = async () => {
     setLoading(true)
     try {
+      if (!supabase) throw new Error('Service unavailable')
       const { data, error } = await supabase
         .from('leads')
         .select('*')
@@ -52,6 +53,7 @@ export default function AdminDashboard() {
 
   const updateStatus = async (id: number, status: Lead['status']) => {
     try {
+      if (!supabase) return
       const { error } = await supabase
         .from('leads')
         .update({ status })
